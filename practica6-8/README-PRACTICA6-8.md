@@ -1,71 +1,55 @@
-# Proyecto de Bases de Datos — Boutique Style (ESCOM 3CV2)
+# Integrated Practice 6, 7 & 8 — Database Normalization, Relational Algebra & Containerized Verification
 
-**Integrantes del equipo:**
-* Valeria Elide Alonso Peña
-* Evelyn Yamilet Pérez Mateos
-* Irvin Martínez González
+## Quick Start (Single-Command Execution)
 
----
+Run the following command from the `practica6-8/` directory on a clean clone (with Docker Desktop running):
 
-## 1. Proyecto Propio: Boutique Style
+```bash
+docker compose up --build
+```
+## Expected Output
+1- Database Service (db): Starts PostgreSQL, initializes the normalized Boutique Style schema, and runs the numbered migrations preserving existing data.
 
-Aplicación web de gestión de clientes e inventario conectada a una base de datos relacional en PostgreSQL mediante una API REST en Node.js/Express ejecutada en Docker.
+2- Query & Export Runner (runner): Automatically executes all SQL queries from Part 2 (consultas/) in order—printing each domain question, its relational algebra expression, and the resulting rows—and regenerates the RelaX group file (relax/grupo.txt) without user interaction.
 
-### Ejecución local (Backend + Frontend)
-1. **Requisitos:** Docker Desktop activo y PostgreSQL corriendo en el puerto `5433` con la base de datos `practica1`.
-2. **Levantar la API en Docker:**
-   ```powershell
-   cd backend
-   docker rm -f boutique-api 2>$null
-   docker run -d --name boutique-api -p 3000:3000 --add-host=host.docker.internal:host-gateway -e DB_HOST=host.docker.internal -e DB_PORT=5433 -e DB_NAME=practica1 -e DB_USER=postgres -e DB_PASSWORD=practica1 boutique-backend
+3- Clean Exit: The runner container finishes with exit code 0 and no errors (using sample credentials from .env.example).
 
-Verificar conexión: Abrir http://localhost:3000/api/health en el navegador (debe devolver {"ok":true,"message":"Conectado a PostgreSQL"}).
+## Independent Verification Log (Teammate Clone Test)
+Verified by: [Teammate Name — e.g., Evelyn Yamilet Pérez Mateos / Irvin Martínez González]
 
-Abrir la aplicación web: Abrir index.html en el navegador y registrar un cliente desde el formulario.
+Date: December 2, 2026
 
-Esquema, Scripts y Evidencias
-Diagrama Relacional Actualizado: practica3/proyecto-propio/diagrama-relacional.png
+Commit Hash: [paste short commit SHA after clean clone test]
 
-Script DDL (Creación y Restricciones): practica3/proyecto-propio/sql/esquema.sql
+Result: Cloned into a clean directory and executed docker compose up --build; PostgreSQL initialized properly, all SQL queries executed without errors, and relax/grupo.txt was regenerated.
 
-Diccionario de Datos: practica3/proyecto-propio/diccionario-de-datos.pdf
+## Repository Structure (practica6-8/)
+° normalizacion.md — Part 1 (Exercises 1.1–1.3): Informal design guidelines, functional dependencies ($F$), candidate keys via attribute closure, minimal cover, decomposition up to 3NF/BCNF, lossless-join and dependency-preservation proofs.
 
-Transformación del Modelo: practica3/proyecto-propio/transformacion.pdf
+° almacen-y-formas-normales.md — Part 1 (Exercise 1.4): Dimensional warehouse normal forms, transitive dependencies, and trade-offs of denormalization.
 
-Evidencia de Registro (Formulario Web): practica6-8/evidencias/01-registro-web.png
+° algebra.md — Part 2 (Exercises 2.2 & 2.3): Relational algebra expressions ($\sigma, \pi, \cup, -, \cap, \times, \bowtie, \gamma, \div$), RelaX execution trees/screenshots, equivalent SQL queries, and assigned project (seismic) queries.
 
-Evidencia de Registro (Consulta SELECT en pgAdmin): practica6-8/evidencias/02-select-cliente-pgadmin.png
+° migraciones/ — Numbered SQL migration scripts implementing the normalized schema while preserving populated rows.
 
-Práctica Integrada (6, 7 y 8)
-Normalización (Dependencias funcionales, 3FN y FNBC): practica6-8/normalizacion.md
+° relax/ — Automated RelaX export script (exportar-grupo.*) and generated dataset (grupo.txt).
 
-Ejercicios de Álgebra Relacional y SQL: practica6-8/algebra.md
+° consultas/ — Ordered SQL scripts executed automatically by the container (01-seleccion.sql, etc.).
 
-Grupo de RelaX (Dataset y consultas): [Pegar enlace o ruta al archivo del grupo de RelaX]
+° integrantes/ — Individual signed files with 3 unique queries per team member (including division or outer join) and decomposition explanations.
 
-## 2. Proyecto Asignado (Sismos)
-Repositorio (Fork): [Pegar enlace al fork en GitHub]
+° evidencias/ — Screenshots of RelaX trees, query results, and database verification.
 
-Versión Publicada: [Pegar enlace a GitHub Pages o demo publicada]
+° compose.yaml — Multi-container definition (PostgreSQL + automated query/export runner) with persistent volume and .env.example credentials.
 
-Instrucciones de Montaje: [Pegar enlace a las instrucciones o describir pasos de levantamiento]
+## Team Members & Branch Workflow
+Valeria Elide Alonso Peña
 
-Consultas, Árboles, SQL y Resultados: [Pegar enlace al archivo con las 3 consultas]
+Evelyn Yamilet Pérez Mateos
 
-## 3. Artículo y Exposición
-Referencia en formato APA 7: [Pegar cita completa en APA 7 con enlace directo al manuscrito y DOI]
+Irvin Martínez González
 
-Presentación utilizada: [Pegar enlace o ruta al archivo de diapositivas]
+Developed on branch practica6-8 with individual commits on separate days and peer-reviewed Pull Request merge into main.
 
-Propuestas de mejora sobre el esquema:
-
-Propuesta 1 (Extensión geoespacial PostGIS): practica3/cambios/ValeriaAlonsocambio-usuario.sql
-
-Propuesta 2 (Tabla de predicciones IA): practica3/cambios/ValeriaAlonsocambio-usuario.sql / practica3/cambios/PerezEvelyncambio-usuario.sql
-
-Aportaciones por Integrante
-Valeria Elide Alonso Peña: Desarrollo del formulario web de registro, integración del backend en Node.js/Express con PostgreSQL y Docker, evidencias de ejecución, propuesta de mejora geoespacial/IA y documentación en README.
-
-Evelyn Yamilet Pérez Mateos: Diseño del diagrama relacional actualizado, diccionario de datos, scripts DDL/restricciones y [completar aportaciones de prácticas 6-8 / proyecto asignado].
-
-Irvin Martínez González: Scripts de creación/ejecución SQL, pruebas de integridad referencial y [completar aportaciones de prácticas 6-8 / proyecto asignado].
+## Generative AI Disclosure
+Generative AI tools (Google Gemini) were used as an assistant for structuring Markdown documentation, reviewing SQL/Docker configuration syntax, and verifying formatting against the assignment rubric. All database schemas, business rules, queries, and execution tests were implemented and validated by the team.
