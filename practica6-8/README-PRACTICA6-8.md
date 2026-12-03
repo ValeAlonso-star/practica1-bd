@@ -41,6 +41,8 @@ docker compose up --build
 
 After cloning the repository into a new folder and running the single startup command above, record the verification details below:
 
+| Valeria Alonso | `2026-12-03` | `e8a8a12` | Clean clone (`C:\Temp\prueba-limpia-bd`), `docker compose up --build` succeeded (exit code 0), and `relax/grupo.txt` regenerated. |
+
 | Tester | Date (YYYY-MM-DD) | Commit Hash | Result / Notes |
 | :--- | :--- | :--- | :--- |
 | `<Teammate Name>` | `YYYY-MM-DD` | `<commit-hash>` | Clean clone, `docker compose up --build` succeeded (exit code 0), and `relax/grupo.txt` regenerated. |
