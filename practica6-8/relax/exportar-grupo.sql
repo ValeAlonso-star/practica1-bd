@@ -1,5 +1,3 @@
-ROLLBACK;
-
 SELECT json_build_object(
   'group', 'Boutique Style — Muestra Normalizada (3FN)',
   'relations', json_build_array(
@@ -33,11 +31,11 @@ SELECT json_build_object(
     ),
     json_build_object(
       'name', 'venta_3fn',
-      'columns', json_build_array('idventa', 'fecha_venta', 'idcliente'),
+      'columns', json_build_array('idventa', 'fecha', 'idcliente'),
       'rows', COALESCE((
-        SELECT json_agg(json_build_array(v.idventa, v.fecha_venta, v.idcliente) ORDER BY v.idventa)
+        SELECT json_agg(json_build_array(v.idventa, v.fecha, v.idcliente) ORDER BY v.idventa)
         FROM (
-          SELECT v.idventa, v.fecha_venta, v.idcliente
+          SELECT v.idventa, v.fecha, v.idcliente
           FROM venta_3fn v
           JOIN cliente_3fn c ON c.idcliente = v.idcliente
           ORDER BY v.idventa

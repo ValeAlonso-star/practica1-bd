@@ -1,40 +1,58 @@
 services:
   db:
     image: postgis/postgis:16-3.4
-    container_name: pg-practica3
-    restart: always
+    container_name: pg-practica6-8
+    restart: unless-stopped
+    env_file:
+      - .env.example
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: practica1
-      POSTGRES_DB: practica1
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-practica1}
+      POSTGRES_DB: ${POSTGRES_DB:-practica1}
     ports:
-      - "5433:5432"
+      - "${DB_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./practica6-8/migraciones:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d practica1"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-practica1}"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 15
 
   consultas:
     image: postgis/postgis:16-3.4
+    container_name: runner-practica6-8
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env.example
     environment:
-      PGPASSWORD: practica1
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER:-postgres}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-practica1}
+      PGDATABASE: ${POSTGRES_DB:-practica1}
     volumes:
-      - "./practica6-8/consultas 2.2:/consultas:ro"
+      - ./practica6-8/Ejercicio_2.2/consultas:/consultas:ro
+      - ./practica6-8/relax:/relax
     entrypoint: >
       sh -c '
+      set -e;
       for f in /consultas/*.sql; do
         [ -e "$$f" ] || continue;
-        psql -h db -U postgres -d practica1 -v ON_ERROR_STOP=1 -f "$$f";
-      done
+        echo "==================================================";
+        echo "EJECUTANDO: $$(basename "$$f")";
+        grep -E "^[[:space:]]*--" "$$f" || true;
+        echo "--------------------------------------------------";
+        psql -h "$$PGHOST" -p "$$PGPORT" -U "$$PGUSER" -d "$$PGDATABASE" -v ON_ERROR_STOP=1 -P pager=off -f "$$f";
+      done;
+      echo "==================================================";
+      echo "REGENERANDO GRUPO DE RELAX (grupo.txt)...";
+      psql -h "$$PGHOST" -p "$$PGPORT" -U "$$PGUSER" -d "$$PGDATABASE" -v ON_ERROR_STOP=1 -t -A -f /relax/exportar-grupo.sql > /relax/grupo.txt;
+      echo "Grupo de RelaX regenerado correctamente en practica6-8/relax/grupo.txt";
       '
 
 volumes:
   pgdata:
-```[cite: 5, 6, 10, 11]
