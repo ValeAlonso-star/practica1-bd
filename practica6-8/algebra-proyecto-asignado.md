@@ -2,7 +2,10 @@
 
 Proyecto asignado de visualización de datos sísmicos de México.
 
-Integrante: Irvin Martinez Gonzalez.
+Integrantes:
+Irvin Martinez Gonzalez.
+Alonso Peña Valeria Elide
+Perez Mateos Evelyn Yamilet
 
 ## Consulta 1. Zonas con más de 50,000 habitantes
 

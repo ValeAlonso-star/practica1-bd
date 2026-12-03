@@ -1,6 +1,9 @@
 # Ejercicio 2.2. Álgebra relacional de Boutique Style
 
-Integrante: Irvin Martinez Gonzalez.
+Integrantes: 
+Irvin Martinez Gonzalez.
+Alonso Peña Valeria Elide
+Perez Mateos Evelyn Yamilet
 
 Las consultas utilizan la muestra de [grupo.txt](relax/grupo.txt), con 12 clientes, 12 productos, 12 ventas y 12 detalles de venta. En pgAdmin se cargó la misma muestra en la base local boutique_2_2. Las comprobaciones comparan filas y valores. ORDER BY en SQL únicamente facilita su lectura.
 
