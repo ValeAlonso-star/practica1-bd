@@ -1,55 +1,48 @@
-# Integrated Practice 6, 7 & 8 — Database Normalization, Relational Algebra & Containerized Verification
+# Practice 6–8: Normalization, Relational Algebra & Containerized Execution
 
-## Quick Start (Single-Command Execution)
+This directory contains the database normalization scripts, relational algebra SQL queries, RelaX group export, and Docker Compose setup for **Boutique Style**.
 
-Run the following command from the `practica6-8/` directory on a clean clone (with Docker Desktop running):
+## 1. Repository Structure
+
+- `practica6-8/migraciones/`: SQL scripts that create the denormalized sample and migrate it into 3NF tables (`cliente_3fn`, `producto_3fn`, `venta_3fn`, `detalle_venta_3fn`).
+- `practica6-8/Ejercicio_2.2/consultas/`: 13 relational algebra queries (`01-seleccion.sql` to `13-division.sql`).
+- `practica6-8/relax/`: SQL export script (`exportar-grupo.sql`) and auto-generated RelaX group file (`grupo.txt`).
+- `compose.yaml` & `.env.example`: Container orchestration and environment variable template at the repository root.
+  
+## 2. Docker Setup & Automated Execution
+
+This stack runs PostgreSQL 16 with PostGIS (`db` / `pg-practica6-8`) and an automated query runner (`consultas` / `runner-practica6-8`) via Docker Compose. Data persists across restarts in the named volume `pgdata`.
+
+### Run with a Single Command
+
+From the repository root (`practica1-bd/`), run:
 
 ```bash
 docker compose up --build
 ```
-## Expected Output
-1- Database Service (db): Starts PostgreSQL, initializes the normalized Boutique Style schema, and runs the numbered migrations preserving existing data.
+This command performs the full workflow automatically:
 
-2- Query & Export Runner (runner): Automatically executes all SQL queries from Part 2 (consultas/) in order—printing each domain question, its relational algebra expression, and the resulting rows—and regenerates the RelaX group file (relax/grupo.txt) without user interaction.
+1- Initializes the practica1 database on first boot and runs 01-migracion-formas-normales.sql and 02-esquema-3fn.sql.
 
-3- Clean Exit: The runner container finishes with exit code 0 and no errors (using sample credentials from .env.example).
+2- Waits until pg-practica6-8 reports a healthy status.
 
-## Independent Verification Log (Teammate Clone Test)
-Verified by: [Teammate Name — e.g., Evelyn Yamilet Pérez Mateos / Irvin Martínez González]
+3- Executes all 13 SQL queries (01-seleccion.sql through 13-division.sql) with ON_ERROR_STOP=1.
 
-Date: December 2, 2026
+4- Regenerates practica6-8/relax/grupo.txt directly from the database via practica6-8/relax/exportar-grupo.sql and exits with code 0.
 
-Commit Hash: [paste short commit SHA after clean clone test]
+### Reset Database from Scratch
+To remove containers and the persistent pgdata volume before a clean initialization:
 
-Result: Cloned into a clean directory and executed docker compose up --build; PostgreSQL initialized properly, all SQL queries executed without errors, and relax/grupo.txt was regenerated.
+Bash
+docker compose down -v --remove-orphans
+docker compose up --build
 
-## Repository Structure (practica6-8/)
-° normalizacion.md — Part 1 (Exercises 1.1–1.3): Informal design guidelines, functional dependencies ($F$), candidate keys via attribute closure, minimal cover, decomposition up to 3NF/BCNF, lossless-join and dependency-preservation proofs.
+## 3. Clean-Folder Verification Log
 
-° almacen-y-formas-normales.md — Part 1 (Exercise 1.4): Dimensional warehouse normal forms, transitive dependencies, and trade-offs of denormalization.
+After cloning the repository into a new folder and running the single startup command above, record the verification details below:
 
-° algebra.md — Part 2 (Exercises 2.2 & 2.3): Relational algebra expressions ($\sigma, \pi, \cup, -, \cap, \times, \bowtie, \gamma, \div$), RelaX execution trees/screenshots, equivalent SQL queries, and assigned project (seismic) queries.
+| Valeria Alonso | `2026-12-03` | `e8a8a12` | Clean clone (`C:\Temp\prueba-limpia-bd`), `docker compose up --build` succeeded (exit code 0), and `relax/grupo.txt` regenerated. |
 
-° migraciones/ — Numbered SQL migration scripts implementing the normalized schema while preserving populated rows.
-
-° relax/ — Automated RelaX export script (exportar-grupo.*) and generated dataset (grupo.txt).
-
-° consultas/ — Ordered SQL scripts executed automatically by the container (01-seleccion.sql, etc.).
-
-° integrantes/ — Individual signed files with 3 unique queries per team member (including division or outer join) and decomposition explanations.
-
-° evidencias/ — Screenshots of RelaX trees, query results, and database verification.
-
-° compose.yaml — Multi-container definition (PostgreSQL + automated query/export runner) with persistent volume and .env.example credentials.
-
-## Team Members & Branch Workflow
-Valeria Elide Alonso Peña
-
-Evelyn Yamilet Pérez Mateos
-
-Irvin Martínez González
-
-Developed on branch practica6-8 with individual commits on separate days and peer-reviewed Pull Request merge into main.
-
-## Generative AI Disclosure
-Generative AI tools (Google Gemini) were used as an assistant for structuring Markdown documentation, reviewing SQL/Docker configuration syntax, and verifying formatting against the assignment rubric. All database schemas, business rules, queries, and execution tests were implemented and validated by the team.
+| Tester | Date (YYYY-MM-DD) | Commit Hash | Result / Notes |
+| :--- | :--- | :--- | :--- |
+| `<Teammate Name>` | `YYYY-MM-DD` | `<commit-hash>` | Clean clone, `docker compose up --build` succeeded (exit code 0), and `relax/grupo.txt` regenerated. |
