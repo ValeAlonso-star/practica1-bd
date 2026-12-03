@@ -4,12 +4,37 @@ services:
     container_name: pg-practica3
     restart: always
     environment:
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: practica1
       POSTGRES_DB: practica1
     ports:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./practica6-8/migraciones:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d practica1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  consultas:
+    image: postgis/postgis:16-3.4
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: practica1
+    volumes:
+      - "./practica6-8/consultas 2.2:/consultas:ro"
+    entrypoint: >
+      sh -c '
+      for f in /consultas/*.sql; do
+        [ -e "$$f" ] || continue;
+        psql -h db -U postgres -d practica1 -v ON_ERROR_STOP=1 -f "$$f";
+      done
+      '
 
 volumes:
   pgdata:
+```[cite: 5, 6, 10, 11]
