@@ -1,7 +1,11 @@
--- ¿Qué cantidades por renglón se registraron para todos los productos azules?
--- Pares = π cantidad, idproducto (detalle_venta_3fn)
--- Azules = π idproducto (σ color_producto = 'Azul' (producto_3fn))
--- Pares ÷ Azules
+\echo ''
+\echo '============================================================'
+\echo 'Pregunta: ¿Qué cantidades por renglón se registraron para todos los productos azules?'
+\echo 'Álgebra relacional:'
+\echo '  Pares = π cantidad, idproducto (detalle_venta_3fn)'
+\echo '  Azules = π idproducto (σ color_producto = ''Azul'' (producto_3fn))'
+\echo '  Pares ÷ Azules'
+\echo '------------------------------------------------------------'
 SELECT DISTINCT d.cantidad
 FROM detalle_venta_3fn AS d
 WHERE NOT EXISTS (
