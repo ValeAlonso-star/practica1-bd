@@ -80,7 +80,7 @@
     </section>
 
     <script>
-        const API_URL = "http://localhost:3000";
+       const API_URL = "";
         const form = document.getElementById("form-cliente");
         const msg = document.getElementById("mensaje-registro");
 
@@ -98,7 +98,10 @@
             try {
                 const resp = await fetch(`${API_URL}/api/clientes`, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {
+                        "Content-Type": "application/json",
+                        "ngrok-skip-browser-warning": "true"
+                    },
                     body: JSON.stringify(payload)
                 });
                 const data = await resp.json();
@@ -117,6 +120,7 @@
             }
         });
     </script>
+
     <!-- Pie de página -->
     <footer id="contacto">
         <p>&copy; 2026 Boutique Style — Proyecto de Bases de Datos ESCOM 3CV2</p>
