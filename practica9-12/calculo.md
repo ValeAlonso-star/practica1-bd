@@ -6,7 +6,7 @@
 - **Pregunta del dominio:** ¿Qué clientes registrados tienen al menos una venta asociada en la boutique?
 - **Cálculo de tuplas (TRC):**
 
-$$\{ c.\text{nombre\_cliente},\, c.\text{correo\_cliente} \mid \text{cliente\_3fn}(c) \land \exists v\, (\text{venta\_3fn}(v) \land v.\text{idcliente} = c.\text{idcliente}) \}$$
+$$\{ c.\text{nombre}, c.\text{correo} \mid \text{cliente}(c) \land \exists v\, (\text{venta}(v) \land v.\text{idcliente} = c.\text{idcliente}) \}$$
 
 - **Sintaxis para RelaX (pestaña TRC):**
   `{ c.nombre, c.correo | cliente(c) and exists v (venta(v) and v.idcliente = c.idcliente) }`
@@ -19,3 +19,5 @@ $$\{ c.\text{nombre\_cliente},\, c.\text{correo\_cliente} \mid \text{cliente\_3f
     FROM public.venta_3fn v
     WHERE v.idcliente = c.idcliente
   );
+  ```
+![Consulta 1 TRC](Evidencias%20calculo.md/imgtrc_1_clientes_con_compra.png)
