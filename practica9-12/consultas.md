@@ -1,7 +1,7 @@
 ## Ejercicio 2.4. Edición de valores en lote
 
 ### Contexto y objetivo
-A partir del esquema normalizado en 3FN de la Práctica 5 (`venta_3fn` y `detalle_venta_3fn`) en PostgreSQL (`practica1`), se implementó una transacción en lote para archivar en `detalle_venta_historico` los renglones correspondientes a ventas anteriores al `2026-11-12`[cite: 12, 13, 14].
+A partir del esquema normalizado en 3FN de la Práctica 5 (`venta_3fn` y `detalle_venta_3fn`) en PostgreSQL (`practica1`), se implementó una transacción en lote para archivar en `detalle_venta_historico` los renglones correspondientes a ventas anteriores al `2026-11-12`
 
 ### Sentencias SQL dentro de la transacción
 
