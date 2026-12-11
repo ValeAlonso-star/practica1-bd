@@ -19,3 +19,8 @@ $$\{ c.\text{nombre}, c.\text{correo} \mid \text{cliente}(c) \land \exists v\, (
     FROM public.venta_3fn v
     WHERE v.idcliente = c.idcliente
   );
+  ```
+
+- **Evidencia en RelaX (TRC):**
+
+![Consulta 1 TRC](Evidencias%20calculo.md/imgtrc_1_clientes_con_compra.png)
