@@ -2,7 +2,10 @@
 
 **Boutique Style · Bases de Datos · Prácticas 9, 10, 11 y 12**
 
-**Integrante:** Irvin Martinez Gonzalez.
+**Integrantes:** 
+Irvin Martinez Gonzalez
+Alonso Peña Valeria Elide
+Pereza Mateos Evelyn Yamilet
 
 **Entorno de comprobación:** PostgreSQL / pgAdmin 4, base `boutique_2_2`, esquema `public`, servidor registrado como `practica3`.
 Las cuatro tablas normalizadas contienen 12 registros cada una. Las 27 consultas se ejecutaron en la base local el 10 de diciembre de 2026; las tablas siguientes transcriben los resultados de las capturas. Los scripts no modifican los datos. La cantidad de filas se toma de cada resultado. Los valores corresponden a esta carga de datos de 12 registros por tabla, no a la carga de tres detalles que figuraba en la migración del repositorio revisada previamente. Para reproducir exactamente estos resultados en el contenedor, se deberá utilizar la carga de datos local correspondiente.
