@@ -2,7 +2,7 @@
 
 ## Ejercicio 4.1. El dato derivado de la Práctica 5.1
 
-Las pruebas se realizaron sobre la base de datos `universidad_avanzada_copia` (copia de `universidad_avanzada`) en **PostgreSQL 18** mediante pgAdmin 4, respetando las columnas obligatorias, llaves foráneas y restricciones de verificación de las tablas reales (`departamentos`, `asignaturas`, `grupos`, `estudiantes` e `inscripciones`)[cite: 1, 2, 11, 12, 18].
+Las pruebas se realizaron sobre la base de datos `universidad_avanzada_copia` (copia de `universidad_avanzada`) en **PostgreSQL 18** mediante pgAdmin 4, respetando las columnas obligatorias, llaves foráneas y restricciones de verificación de las tablas reales (`departamentos`, `asignaturas`, `grupos`, `estudiantes` e `inscripciones`)
 
 ### 1. Preparación de datos base y recálculo inicial (`Paso 0`)
 
