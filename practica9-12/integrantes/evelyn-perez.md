@@ -79,7 +79,7 @@
   ```
 - **Expresión en Álgebra Relacional:**
 
-$$\gamma_{\text{idcliente, nombre\_cliente};\, \text{SUM}(\text{cantidad}) \rightarrow \text{total\_unidades},\, \text{SUM}(\text{cantidad} \cdot \text{precio\_unitario}) \rightarrow \text{total\_gastado}}\big(\text{cliente\_3fn} \mathbin{\Leftarrow\hspace{-0.35em}\bowtie} \text{venta\_3fn} \mathbin{\Leftarrow\hspace{-0.35em}\bowtie} \text{detalle\_venta\_3fn}\big)$$
+γ idcliente, nombre(cliente⋈venta⋈detalle)
 
 ---
 
