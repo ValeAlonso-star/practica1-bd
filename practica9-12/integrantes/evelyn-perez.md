@@ -27,9 +27,9 @@
   )
   ORDER BY c.nombre_cliente;
   ```
-- **Expresión en Álgebra Relacional:**
+**Expresión en Álgebra Relacional:**
 
-$$\pi_{\text{idcliente, nombre\_cliente, correo\_cliente}}\Big(\sigma_{\exists\, v \in \text{venta\_3fn},\, d \in \text{detalle\_venta\_3fn}\big(v.\text{idcliente} = c.\text{idcliente} \land d.\text{idventa} = v.\text{idventa} \land d.\text{cantidad} \cdot d.\text{precio\_unitario} \ge 600\big)}(c \leftarrow \text{cliente\_3fn})\Big)$$
+$$\pi_{\mathit{idcliente},\,\mathit{nombre},\,\mathit{correo}}\Big(\sigma_{\exists\, v \in \mathit{venta\_3fn},\, d \in \mathit{detalle\_venta\_3fn}}\big(v.\mathit{idcliente} = c.\mathit{idcliente} \land d.\mathit{idventa} = v.\mathit{idventa} \land d.\mathit{cantidad} \cdot d.\mathit{precio} \ge 600\big)(c \leftarrow \mathit{cliente\_3fn})\Big)$$
 
 ---
 
