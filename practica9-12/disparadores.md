@@ -6,7 +6,7 @@ Las pruebas se realizaron sobre la base de datos `universidad_avanzada_copia` (c
 
 ### 1. Preparación de datos base y recálculo inicial (`Paso 0`)
 
-Antes de ejecutar las operaciones de prueba, se aseguró la existencia del departamento, la asignatura con nivel válido según `chk_asig_nivel` (`'Básico'`), los grupos de prueba y el estudiante de prueba, y se recalculó `grupos.inscritos` con el conteo real de filas en `inscripciones` para partir de un estado coherente[cite: 1, 2, 5, 6, 8, 12, 18].
+Antes de ejecutar las operaciones de prueba, se aseguró la existencia del departamento, la asignatura con nivel válido según `chk_asig_nivel` (`'Básico'`), los grupos de prueba y el estudiante de prueba, y se recalculó `grupos.inscritos` con el conteo real de filas en `inscripciones` para partir de un estado coherente
 
 ```sql
 -- 0. Departamento base
