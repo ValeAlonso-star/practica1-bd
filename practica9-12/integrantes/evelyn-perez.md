@@ -28,58 +28,8 @@
   ORDER BY c.nombre_cliente;
   ```
 **Expresión en Álgebra Relacional:** 
-π
-idcliente, nombre, correo
-(
-σ
-∃
-v
-∈
-venta
-,
-d
-∈
-detalle
-(
-v
-.
-idcliente
-=
-c
-.
-idcliente
-∧
-d
-.
-idventa
-=
-v
-.
-idventa
-∧
-d
-.
-cantidad
-⋅
-d
-.
-precio
-≥
-600
-)
-(
-c
-←
-cliente
-)
-)
-π 
-idcliente, nombre, correo
-​	
- (σ 
-∃v∈venta,d∈detalle
-​	
- (v.idcliente=c.idcliente∧d.idventa=v.idventa∧d.cantidad⋅d.precio≥600)(c←cliente))
+
+π idcliente, nombre, correo (σ ∃v∈venta,d∈detalle (v.idcliente=c.idcliente∧d.idventa=v.idventa∧d.cantidad⋅d.precio≥600)(c←cliente))
 ---
 
 ### Consulta 02 *(Subconsulta correlacionada)*
