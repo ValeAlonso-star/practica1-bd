@@ -55,8 +55,8 @@
   ORDER BY p.color_producto, d.precio_unitario DESC;
   ```
 - **Expresión en Cálculo Relacional de Tuplas:**
+{t∣∃p∈producto,∃d∈detalle(p.idproducto=d.idproducto∧t.idproducto=p.idproducto∧t.nombre=p.nombre∧t.color=p.color∧t.precio=d.precio∧d.precio>avgColor(p.color))}
 
-$$\{t \mid \exists p \in \text{producto\_3fn},\, \exists d \in \text{detalle\_venta\_3fn}\big(p.\text{idproducto} = d.\text{idproducto} \land t.\text{idproducto} = p.\text{idproducto} \land t.\text{nombre\_producto} = p.\text{nombre\_producto} \land t.\text{color\_producto} = p.\text{color\_producto} \land t.\text{precio\_unitario} = d.\text{precio\_unitario} \land d.\text{precio\_unitario} > \text{avgColor}(p.\text{color\_producto})\big)\}$$
 
 ---
 
