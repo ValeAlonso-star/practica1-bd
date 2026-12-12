@@ -9,9 +9,9 @@
 
 ### Consulta 01 *(Subconsulta correlacionada)*
 
-* **Pregunta:** ¿Qué clientes han realizado al menos una venta cuyo subtotal en algún renglón (`cantidad * precio_unitario`) sea mayor o igual a `$600.00`?
-* **Justificación de correlación:** La subconsulta interior dentro de `EXISTS` depende directamente del valor `c.idcliente` de cada fila evaluada en la consulta exterior (`cliente_3fn c`).
-* **Consulta SQL:**
+- **Pregunta:** ¿Qué clientes han realizado al menos una venta cuyo subtotal en algún renglón (`cantidad * precio_unitario`) sea mayor o igual a `$600.00`?
+- **Justificación de correlación:** La subconsulta interior dentro de `EXISTS` depende directamente del valor `c.idcliente` de cada fila evaluada en la consulta exterior (`cliente_3fn c`).
+- **Consulta SQL:**
   ```sql
   SELECT c.idcliente,
          c.nombre_cliente,
@@ -27,14 +27,17 @@
   )
   ORDER BY c.nombre_cliente;
   ```
-* **Expresión en Álgebra Relacional:**
-  $$\pi_{\text{idcliente, nombre\_cliente, correo\_cliente}}\Big(\sigma_{\exists\, v \in \text{venta\_3fn},\, d \in \text{detalle\_venta\_3fn}\big(v.\text{idcliente} = c.\text{idcliente} \land d.\text{idventa} = v.\text{idventa} \land d.\text{cantidad} \cdot d.\text{precio\_unitario} \ge 600\big)}(c \leftarrow \text{cliente\_3fn})\Big)$$
+- **Expresión en Álgebra Relacional:**
+
+$$\pi_{\text{idcliente, nombre\_cliente, correo\_cliente}}\Big(\sigma_{\exists\, v \in \text{venta\_3fn},\, d \in \text{detalle\_venta\_3fn}\big(v.\text{idcliente} = c.\text{idcliente} \land d.\text{idventa} = v.\text{idventa} \land d.\text{cantidad} \cdot d.\text{precio\_unitario} \ge 600\big)}(c \leftarrow \text{cliente\_3fn})\Big)$$
+
+---
 
 ### Consulta 02 *(Subconsulta correlacionada)*
 
-* **Pregunta:** ¿Qué productos aparecen en ventas con un `precio_unitario` superior al precio unitario promedio registrado para productos del mismo `color_producto`?
-* **Justificación de correlación:** Para cada fila externa de `producto_3fn p`, la subconsulta calcula el promedio (`AVG`) filtrando por `p2.color_producto = p.color_producto`.
-* **Consulta SQL:**
+- **Pregunta:** ¿Qué productos aparecen en ventas con un `precio_unitario` superior al precio unitario promedio registrado para productos del mismo `color_producto`?
+- **Justificación de correlación:** Para cada fila externa de `producto_3fn p`, la subconsulta calcula el promedio (`AVG`) filtrando por `p2.color_producto = p.color_producto`.
+- **Consulta SQL:**
   ```sql
   SELECT DISTINCT p.idproducto,
                   p.nombre_producto,
@@ -52,13 +55,16 @@
   )
   ORDER BY p.color_producto, d.precio_unitario DESC;
   ```
-* **Expresión en Cálculo Relacional de Tuplas:**
-  $$\{t \mid \exists p \in \text{producto\_3fn},\, \exists d \in \text{detalle\_venta\_3fn}\big(p.\text{idproducto} = d.\text{idproducto} \land t.\text{idproducto} = p.\text{idproducto} \land t.\text{nombre\_producto} = p.\text{nombre\_producto} \land t.\text{color\_producto} = p.\text{color\_producto} \land t.\text{precio\_unitario} = d.\text{precio\_unitario} \land d.\text{precio\_unitario} > \text{avgColor}(p.\text{color\_producto})\big)\}$$
+- **Expresión en Cálculo Relacional de Tuplas:**
+
+$$\{t \mid \exists p \in \text{producto\_3fn},\, \exists d \in \text{detalle\_venta\_3fn}\big(p.\text{idproducto} = d.\text{idproducto} \land t.\text{idproducto} = p.\text{idproducto} \land t.\text{nombre\_producto} = p.\text{nombre\_producto} \land t.\text{color\_producto} = p.\text{color\_producto} \land t.\text{precio\_unitario} = d.\text{precio\_unitario} \land d.\text{precio\_unitario} > \text{avgColor}(p.\text{color\_producto})\big)\}$$
+
+---
 
 ### Consulta 03
 
-* **Pregunta:** ¿Cuál es la cantidad total de artículos comprados y el importe total acumulado por cada cliente (incluyendo clientes sin ventas registradas)?
-* **Consulta SQL:**
+- **Pregunta:** ¿Cuál es la cantidad total de artículos comprados y el importe total acumulado por cada cliente (incluyendo clientes sin ventas registradas)?
+- **Consulta SQL:**
   ```sql
   SELECT c.idcliente,
          c.nombre_cliente,
@@ -72,8 +78,11 @@
   GROUP BY c.idcliente, c.nombre_cliente
   ORDER BY total_gastado DESC, c.nombre_cliente;
   ```
-* **Expresión en Álgebra Relacional:**
-  $$\gamma_{\text{idcliente, nombre\_cliente};\, \text{SUM}(\text{cantidad}) \rightarrow \text{total\_unidades},\, \text{SUM}(\text{cantidad} \cdot \text{precio\_unitario}) \rightarrow \text{total\_gastado}}\big(\text{cliente\_3fn} \mathbin{\Leftarrow\hspace{-0.35em}\bowtie} \text{venta\_3fn} \mathbin{\Leftarrow\hspace{-0.35em}\bowtie} \text{detalle\_venta\_3fn}\big)$$
+- **Expresión en Álgebra Relacional:**
+
+$$\gamma_{\text{idcliente, nombre\_cliente};\, \text{SUM}(\text{cantidad}) \rightarrow \text{total\_unidades},\, \text{SUM}(\text{cantidad} \cdot \text{precio\_unitario}) \rightarrow \text{total\_gastado}}\big(\text{cliente\_3fn} \mathbin{\Leftarrow\hspace{-0.35em}\bowtie} \text{venta\_3fn} \mathbin{\Leftarrow\hspace{-0.35em}\bowtie} \text{detalle\_venta\_3fn}\big)$$
+
+---
 
 ## 2. Explicación de un disparador (*trigger*) del equipo
 
