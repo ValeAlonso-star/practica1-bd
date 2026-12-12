@@ -117,7 +117,7 @@ $$\{ v.\text{idventa},\, v.\text{fecha} \mid \text{venta}(v) \land \exists d\, (
       AND d.cantidad >= 2
       AND d.precio_unitario > 0
   );
-  ```markdown
+  ```
 - **Evidencia en RelaX (TRC):**
 
 ![Consulta 5 TRC](Evidencias%20calculo.md/imgtrc_5_ventas_alta_cantidad.png)
@@ -149,6 +149,52 @@ $$\{ c.\text{nombre},\, c.\text{correo} \mid \text{cliente}(c) \land \exists v\,
 
 - **¿Cuál resulta más clara?**
   El **Cálculo Relacional de Tuplas (TRC)** resulta mucho más claro y legible en la práctica. Al referenciar los atributos por su nombre ($c.\text{nombre}$, $v.\text{idcliente}$) en lugar de depender del orden posicional de las columnas, evita tener que declarar y cuantificar variables "de relleno" para cada columna que no se muestra en el resultado ($a, t, id_v, f$), reduciendo errores si el esquema de la tabla tiene muchos atributos o cambia de orden.
-  
 
+## Ejercicio 1.3. Una pregunta en tres lenguajes
+
+- **Consulta de división elegida:** ¿Qué clientes han comprado todos los productos registrados del color `'Negro'`?
+
+### 1. Álgebra relacional
+- **Notación en álgebra relacional:**
+
+$$\pi_{\text{nombre}}\!\Big(\text{cliente} \bowtie_{\text{idcliente}} \big((\pi_{\text{idcliente},\, \text{idproducto}}(\text{venta} \bowtie_{\text{idventa}} \text{detalleventa})) \div (\pi_{\text{idproducto}}(\sigma_{\text{color}=\text{'Negro'}}(\text{producto})))\big)\Big)$$
+
+- **Sintaxis equivalente para RelaX (pestaña Álgebra Relacional):**
+  `pi nombre (cliente join ( (pi idcliente, idproducto (venta join detalleventa)) / (pi idproducto (sigma color = 'Negro' (producto))) ))`
+
+### 2. Cálculo relacional de tuplas (TRC)
+- **Fórmula en TRC:**
+
+$$\{ c.\text{nombre} \mid \text{cliente}(c) \land \neg \exists p\, \Big(\text{producto}(p) \land p.\text{color} = \text{'Negro'} \land \neg \exists d\, \big(\text{detalleventa}(d) \land d.\text{idproducto} = p.\text{idproducto} \land \exists v\, (\text{venta}(v) \land v.\text{idventa} = d.\text{idventa} \land v.\text{idcliente} = c.\text{idcliente})\big)\Big) \}$$
+
+- **Sintaxis para RelaX (pestaña TRC):**
+  `{ c.nombre | cliente(c) and not exists p (producto(p) and p.color = 'Negro' and not exists d (detalleventa(d) and d.idproducto = p.idproducto and exists v (venta(v) and v.idventa = d.idventa and v.idcliente = c.idcliente))) }`
+
+### 3. SQL en PostgreSQL
+```sql
+SELECT c.nombre_cliente
+FROM public.cliente_3fn c
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM public.producto_3fn p
+  WHERE p.color_producto = 'Negro'
+    AND NOT EXISTS (
+      SELECT 1
+      FROM public.detalle_venta_3fn d
+      JOIN public.venta_3fn v ON v.idventa = d.idventa
+      WHERE d.idproducto = p.idproducto
+        AND v.idcliente = c.idcliente
+    )
+);
+```
+
+### 4. ¿Cuál dice *cómo* obtener el resultado y cuáles dicen solo *qué* se quiere?
+- **Cómo obtener el resultado (procedimental):** El álgebra relacional es un lenguaje procedimental porque indica una secuencia explícita de operaciones sobre relaciones ($\sigma$, $\pi$, $\bowtie$, $\div$ o sus equivalentes con antijoin/diferencia) para ir construyendo el resultado paso a paso.
+- **Qué se quiere (declarativo):** El cálculo relacional de tuplas (TRC) y SQL son lenguajes declarativos porque especifican la condición lógica que debe cumplir cada tupla buscada (que no exista un producto negro sin comprar por ese cliente), sin fijar el orden físico o algorítmico en que el motor debe ejecutar las operaciones.
+
+### 5. Comprobación de equivalencia (mismo resultado)
+- **En álgebra relacional:** Se toman los pares ($\text{idcliente}$, $\text{idproducto}$) presentes en las ventas y se dividen entre el conjunto de $\text{idproducto}$ cuyo color es `'Negro'`; el operador de división conserva únicamente los clientes que cubren todos esos productos y luego se proyecta `nombre` (uniendo con `cliente`).
+- **En cálculo relacional de tuplas (TRC):** Para cada cliente $c$, la doble negación ($\neg \exists p \dots \neg \exists d \dots$) exige que no exista ningún producto negro $p$ para el cual no exista un detalle de venta $d$ ligado a una venta $v$ del mismo cliente $c$. Eso equivale exactamente a que el cliente haya comprado todos los productos negros.
+- **En SQL:** El primer `NOT EXISTS` busca algún producto con `color_producto = 'Negro'` que no aparezca en el `NOT EXISTS` interno (donde se exige un renglón en `detalle_venta_3fn` unido con `venta_3fn` para ese `idcliente` y `idproducto`). Si no existe ningún producto negro faltante para ese cliente, el cliente se incluye en el resultado.
+- **Conclusión:** Las tres expresiones son lógicamente equivalentes sobre el esquema de la boutique y devuelven exactamente los mismos clientes (o conjunto vacío si ningún cliente ha comprado todos los productos de color `'Negro'`).
 
