@@ -45,3 +45,4 @@ SELECT
     nombre_producto,
     color_producto
 FROM public.producto_3fn;
+SELECT * FROM tabla_inexistente_ci;
