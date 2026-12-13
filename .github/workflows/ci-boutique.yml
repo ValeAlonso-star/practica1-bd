@@ -5,3 +5,43 @@ on:
     branches: [ main, master, practica9-12 ]
   push:
     branches: [ main, master, practica9-12 ]
+
+jobs:
+  verificar-bd:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: boutique_style
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente PostgreSQL
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Reconstruir esquema y cargar datos desde scripts versionados
+        env:
+          PGPASSWORD: password
+        run: |
+          psql -h localhost -U postgres -d boutique_style -v ON_ERROR_STOP=1 -f practica9-12/migraciones/00_tablas_y_datos.sql
+          psql -h localhost -U postgres -d boutique_style -v ON_ERROR_STOP=1 -f practica9-12/migraciones/05_vistas_y_permisos.sql
+
+      - name: Verificar consulta sobre la base reconstruida
+        env:
+          PGPASSWORD: password
+        run: |
+          psql -h localhost -U postgres -d boutique_style -v ON_ERROR_STOP=1 -c "SELECT COUNT(*) AS total_clientes FROM public.cliente_3fn;"
+          psql -h localhost -U postgres -d boutique_style -v ON_ERROR_STOP=1 -c "SELECT * FROM public.vw_reporte_ventas;"
