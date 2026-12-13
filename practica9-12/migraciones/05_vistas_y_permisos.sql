@@ -45,3 +45,4 @@ SELECT
     nombre_producto,
     color_producto
 FROM public.producto_3fn;
+-- Verificacion correcta CI
